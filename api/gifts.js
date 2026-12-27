@@ -3,7 +3,7 @@ export default async function handler(req, res) {
 
   if (!token) {
     return res.status(500).json({
-      error: "Bot token is not configured"
+      error: "BOT_TOKEN is missing in Vercel"
     });
   }
 
@@ -14,16 +14,17 @@ export default async function handler(req, res) {
 
     const data = await response.json();
 
-    if (!data.ok) {
-      return res.status(502).json({
-        error: "Telegram API error"
-      });
-    }
+    return res.status(response.ok ? 200 : 502).json({
+      telegram_ok: data.ok,
+      telegram_error_code: data.error_code || null,
+      telegram_description: data.description || null,
+      gifts_count: data.result?.gifts?.length || 0
+    });
 
-    return res.status(200).json(data.result.gifts);
   } catch (error) {
     return res.status(500).json({
-      error: "Could not load gifts"
+      error: "Request failed",
+      message: error.message
     });
   }
 }
