@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17152b">
+<title>STAR LUX</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#111020;--panel:#1d1b35;--panel2:#282445;--muted:#aaa6c6;--purple:#9b7cff;--pink:#ef83d3;--line:#393454}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#38305d 0%,#17152b 48%,#10101d 100%);color:#fff;font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;padding-bottom:88px}
+main{max-width:560px;margin:auto;padding:18px 16px 28px}.top{display:flex;align-items:center;justify-content:space-between;margin:6px 2px 18px}.brand{font-weight:900;letter-spacing:1.6px;font-size:21px}.brand span{color:#c1a8ff}.avatar{width:38px;height:38px;border-radius:14px;background:linear-gradient(135deg,#a58aff,#ed8bd2);display:grid;place-items:center;font-size:20px}
+.balance{border:1px solid #554777;background:linear-gradient(120deg,#30294f,#211d3c);border-radius:22px;padding:18px;margin-bottom:22px;box-shadow:0 12px 32px #0004}.small{font-size:11px;letter-spacing:1.3px;color:#c4b8eb;font-weight:700}.amount{font-size:29px;font-weight:900;margin:4px 0 12px}.amount span{font-size:20px}.balance-foot{display:flex;justify-content:space-between;align-items:center;color:#c7c1dd;font-size:12px}.tag{background:#ffffff16;padding:7px 10px;border-radius:99px}
+h2{font-size:18px;margin:22px 2px 12px}.sub{color:var(--muted);font-size:12px;margin:-7px 2px 13px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.case{position:relative;overflow:hidden;border:1px solid #ffffff18;border-radius:20px;padding:14px;background:linear-gradient(145deg,#30274e,#1e1b34);min-height:164px}.case:nth-child(2){background:linear-gradient(145deg,#46305c,#211b3c)}.case:nth-child(3){background:linear-gradient(145deg,#29466b,#1d203b)}.case:nth-child(4){background:linear-gradient(145deg,#61452f,#282039)}.case-art{font-size:43px;filter:drop-shadow(0 7px 8px #0005);margin:2px 0 8px}.case strong{display:block;font-size:14px}.case small{display:block;color:#c7c0df;margin-top:3px}.price{display:inline-block;margin-top:10px;background:#ffffff16;border-radius:99px;padding:6px 10px;font-weight:800;font-size:12px}
+button{border:0;color:white;font:inherit;cursor:pointer}.open{width:100%;margin-top:10px;padding:10px;border-radius:12px;background:linear-gradient(90deg,#9878f5,#d17bd5);font-weight:800;font-size:12px}
+.giftrow{display:flex;gap:12px;align-items:center;background:#201e38;border:1px solid #ffffff12;padding:11px;border-radius:16px;margin:9px 0}.gifticon{width:48px;height:48px;border-radius:14px;background:#ffffff12;display:grid;place-items:center;font-size:26px}.giftrow small{color:var(--muted);display:block;margin-top:3px}.pill{margin-left:auto;font-size:10px;background:#ffffff13;padding:6px 8px;border-radius:99px;color:#d9cffc}
+nav{position:fixed;bottom:0;left:0;right:0;background:#17152bf2;border-top:1px solid #ffffff16;backdrop-filter:blur(16px);display:flex;justify-content:center;gap:0;padding:9px 6px calc(9px + env(safe-area-inset-bottom));z-index:5}nav button{flex:1;max-width:140px;background:none;color:#a9a4c4;font-size:11px;padding:5px 2px}nav button b{display:block;font-size:19px;margin-bottom:2px}nav button.active{color:#d7c5ff}
+.notice{color:#a9a4c4;font-size:11px;line-height:1.45;margin:22px 3px 4px}.modal{position:fixed;inset:0;background:#080713cc;display:none;align-items:center;justify-content:center;padding:22px;z-index:10}.modal.show{display:flex}.dialog{width:100%;max-width:360px;background:#24213f;border:1px solid #65518e;border-radius:24px;padding:22px;text-align:center}.prize{font-size:72px;margin:12px}.dialog button{background:linear-gradient(90deg,#9878f5,#d17bd5);padding:12px 22px;border-radius:13px;font-weight:800;margin-top:14px;width:100%}
+</style>
+</head>
+<body>
+<main>
+ <div class="top"><div class="brand">⭐ STAR <span>LUX</span></div><div class="avatar">👤</div></div>
+ <section class="balance"><div class="small">ТВОЙ ТЕСТОВЫЙ БАЛАНС</div><div class="amount" id="balance">2 500 <span>⭐</span></div><div class="balance-foot"><span>Добро пожаловать в STAR LUX</span><span class="tag">DEMO</span></div></section>
+ <h2 id="heading">🎁 Популярные кейсы</h2><p class="sub" id="desc">Открывай кейсы и собирай свою коллекцию</p>
+ <section class="grid" id="cases">
+  <article class="case"><div class="case-art">🎁</div><strong>Basic Case</strong><small>Обычные подарки</small><span class="price">100 ⭐</span><button class="open" onclick="openCase('🎁','Сюрприз из Basic Case')">Открыть кейс</button></article>
+  <article class="case"><div class="case-art">💎</div><strong>Premium Case</strong><small>Редкие находки</small><span class="price">500 ⭐</span><button class="open" onclick="openCase('💎','Сюрприз из Premium Case')">Открыть кейс</button></article>
+  <article class="case"><div class="case-art">🌹</div><strong>Gift Case</strong><small>Коллекционные подарки</small><span class="price">250 ⭐</span><button class="open" onclick="openCase('🌹','Сюрприз из Gift Case')">Открыть кейс</button></article>
+  <article class="case"><div class="case-art">🏆</div><strong>Collector Case</strong><small>Витрина коллекции</small><span class="price">1 000 ⭐</span><button class="open" onclick="openCase('🏆','Сюрприз из Collector Case')">Открыть кейс</button></article>
+ </section>
+ <section id="collection" hidden><h2>🎒 Моя коллекция</h2><p class="sub">Твои полученные демонстрационные предметы</p><div id="items"><p class="sub">Пока здесь пусто. Открой первый кейс!</p></div></section>
+ <section id="profile" hidden><h2>👤 Профиль</h2><div class="giftrow"><div class="gifticon">⭐</div><div><strong>Тестовый аккаунт</strong><small>Коллекция STAR LUX</small></div></div><p class="notice">Это демонстрационный макет. Баланс и призы тестовые, не имеют денежной стоимости и не являются реальными Telegram Stars или NFT.</p></section>
+ <p class="notice">Демо-версия интерфейса. Здесь пока нет платежей, реальных розыгрышей, передачи подарков или подключения NFT. Реальные подарки и коллекционные предметы можно добавлять только после настройки серверной части и проверки поддерживаемых Telegram-механизмов.</p>
+</main>
+<nav><button class="active" onclick="tab('home',this)"><b>🏠</b>Главная</button><button onclick="tab('collection',this)"><b>🎒</b>Коллекция</button><button onclick="tab('profile',this)"><b>👤</b>Профиль</button></nav>
+<div class="modal" id="modal"><div class="dialog"><div class="small">ТЕСТОВОЕ ОТКРЫТИЕ</div><div class="prize" id="prize">🎁</div><h2 id="prizetext">Твой подарок!</h2><p class="sub">Предмет добавлен только в локальную демо-коллекцию.</p><button onclick="closeModal()">Забрать в коллекцию</button></div></div>
+<script>
+let balance=2500, items=[];
+const tg=window.Telegram?.WebApp;
+if(tg){tg.ready();tg.expand();try{tg.setHeaderColor('#17152b');tg.setBackgroundColor('#111020')}catch(e){}}
+function openCase(icon,name){
+ const item={icon,name:name+' · '+(items.length+1)};
+ document.getElementById('prize').textContent=icon;
+ document.getElementById('prizetext').textContent=name;
+ document.getElementById('modal').classList.add('show');
+ items.unshift(item);renderItems();
+}
+function closeModal(){document.getElementById('modal').classList.remove('show');tab('collection',document.querySelectorAll('nav button')[1])}
+function renderItems(){const el=document.getElementById('items');el.innerHTML=items.length?items.map(x=>`<div class="giftrow"><div class="gifticon">${x.icon}</div><div><strong>${x.name}</strong><small>Демо-предмет · не NFT</small></div><span class="pill">В коллекции</span></div>`).join(''):'<p class="sub">Пока здесь пусто. Открой первый кейс!</p>'}
+function tab(which,btn){
+ document.getElementById('cases').hidden=which!=='home';
+ document.getElementById('collection').hidden=which!=='collection';
+ document.getElementById('profile').hidden=which!=='profile';
+ document.getElementById('heading').hidden=which!=='home';
+ document.getElementById('desc').hidden=which!=='home';
+ document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));btn.classList.add('active');
+}
+</script>
+</body></html>
